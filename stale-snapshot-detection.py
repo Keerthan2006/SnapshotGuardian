@@ -1,4 +1,5 @@
 import boto3
+import os
 from datetime import datetime, timedelta, timezone
 
 ec2 = boto3.client('ec2')
@@ -6,8 +7,7 @@ sns = boto3.client('sns')
 
 SNS_TOPIC_ARN = os.environ['SNS_TOPIC_ARN']
 
-DELETE_AFTER_MINUTES = int(os.environ['DELETE_AFTER_MINUTES'])  # 1 hour
-# DELETE_AFTER_MINUTES = 1  # 1 minute
+DELETE_AFTER_MINUTES = int(os.environ['DELETE_AFTER_MINUTES'])  
 
 
 def lambda_handler(event, context):
